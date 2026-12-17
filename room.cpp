@@ -1,0 +1,228 @@
+#include "room.h"
+#include "BSTRoomNumber.h"
+
+bool validIDRoom(string id) {
+    if (id == "" || id[0] == '-') {
+        return false;
+    }
+
+    return true;
+}
+
+adrRoom createElement(infotypeRoom x) {
+    // I.S. : Data Room x tersedia.
+    // F.S. : Terbentuk elemen Room baru jika data valid atau nullptr jika data tidak valid.
+
+    if (!validIDRoom(x.RoomID) ||
+        !validIDRoom(x.RoomNumber) ||
+        x.price < 0 ||
+        x.capacity <= 0) {
+        return nullptr;
+    }
+
+    adrRoom p = new ElmRoom;
+
+    p->info = x;
+    p->next = nullptr;
+
+    return p;
+}
+
+void createList(ListRoom &L) {
+    // I.S. : List Room belum terdefinisi.
+    // F.S. : List Room terbentuk dalam keadaan kosong.
+
+    L.first = nullptr;
+}
+
+void insertLast(ListRoom &L, adrRoom p) {
+    // I.S. : List Room mungkin kosong atau sudah berisi elemen dan tersedia elemen p.
+    // F.S. : Elemen p ditambahkan di akhir List Room.
+
+    adrRoom q;
+
+    if (p != nullptr) {
+        p->next = nullptr;
+
+        if (L.first == nullptr) {
+            L.first = p;
+        }
+        else {
+            q = L.first;
+
+            while (q->next != nullptr) {
+                q = q->next;
+            }
+
+            q->next = p;
+        }
+    }
+}
+
+void deleteAfter(ListRoom &L, adrRoom prec, adrRoom &p) {
+    // I.S. : List Room terdefinisi dan prec menunjuk elemen yang memiliki elemen berikutnya.
+    // F.S. : Elemen setelah prec dihapus dan alamatnya disimpan di p atau nullptr jika tidak tersedia.
+
+    p = nullptr;
+
+    if (L.first != nullptr && prec != nullptr && prec->next != nullptr) {
+        p = prec->next;
+        prec->next = p->next;
+        p->next = nullptr;
+    }
+}
+
+void searchRoom(ListRoom L, string roomID, adrRoom &p) {
+    // I.S. : List Room terdefinisi dan RoomID tersedia.
+    // F.S. : p menunjuk Room yang dicari atau nullptr jika tidak ditemukan.
+
+    p = L.first;
+
+    while (p != nullptr && p->info.RoomID != roomID) {
+        p = p->next;
+    }
+}
+
+void updateRoom(adrRoom p, infotypeRoom x) {
+    /* I.S. p menunjuk elemen Room yang akan diubah dan x berisi data Room baru. */
+    /* F.S. Data Room pada p diperbarui sesuai atribut x jika data valid. */
+
+    if (p != nullptr &&
+        validIDRoom(x.RoomNumber) &&
+        x.price >= 0 &&
+        x.capacity > 0) {
+
+        p->info.RoomNumber = x.RoomNumber;
+        p->info.roomType = x.roomType;
+        p->info.price = x.price;
+        p->info.capacity = x.capacity;
+        p->info.roomStatus = x.roomStatus;
+    }
+}
+
+void showRoom(ListRoom L) {
+    // I.S. : List Room terdefinisi.
+    // F.S. : Seluruh data Room ditampilkan atau pesan list kosong ditampilkan.
+
+    adrRoom p = L.first;
+
+    if (p == nullptr) {
+        cout << "List Room kosong." << endl;
+    }
+    else {
+        while (p != nullptr) {
+            cout << "Room ID       : " << p->info.RoomID << endl;
+            cout << "Room Number   : " << p->info.RoomNumber << endl;
+            cout << "Room Type     : " << p->info.roomType << endl;
+            cout << "Price         : " << p->info.price << endl;
+            cout << "Capacity      : " << p->info.capacity << endl;
+            cout << "Room Status   : " << p->info.roomStatus << endl;
+            cout << "-----------------------------" << endl;
+
+            p = p->next;
+        }
+    }
+}
+
+void tambahRoom(ListRoom &LR, BSTRoom &treeRoom) {
+    // I.S. : List Room dan BST mungkin kosong atau sudah berisi data kamar.
+    // F.S. : Room baru ditambahkan ke List Room dan BST jika seluruh data valid dan tidak duplikat.
+
+    infotypeRoom dataRoom;
+    adrRoom p;
+    adrRoom cari;
+    adrRoom cariNomor;
+
+    cout << "\n===== TAMBAH ROOM =====\n";
+
+    cout << "Room ID       : ";
+    cin >> dataRoom.RoomID;
+
+    if (!validIDRoom(dataRoom.RoomID)) {
+        cout << "Room ID tidak valid!\n";
+    } else {
+        searchRoom(LR, dataRoom.RoomID, cari);
+
+        if (cari != nullptr) {
+            cout << "Room ID sudah digunakan!\n";
+        } else {
+            cout << "Room Number   : ";
+            cin >> dataRoom.RoomNumber;
+
+            if (!validIDRoom(dataRoom.RoomNumber)) {
+                cout << "Room Number tidak valid!\n";
+            } else {
+                cariNomor = searchBST(treeRoom.root, dataRoom.RoomNumber);
+
+                if (cariNomor != nullptr) {
+                    cout << "Room Number sudah digunakan!\n";
+                } else {
+                    cout << "Room Type (Standard/Deluxe/Suite): ";
+                    cin >> dataRoom.roomType;
+
+                    if (dataRoom.roomType == "Standard") {
+                        dataRoom.price = 300000;
+                        dataRoom.capacity = 2;
+                    } else if (dataRoom.roomType == "Deluxe") {
+                        dataRoom.price = 500000;
+                        dataRoom.capacity = 2;
+                    } else if (dataRoom.roomType == "Suite") {
+                        dataRoom.price = 800000;
+                        dataRoom.capacity = 4;
+                    } else {
+                        dataRoom.price = -1;
+                    }
+
+                    if (dataRoom.price < 0) {
+                        cout << "Room Type tidak valid!\n";
+                    } else {
+                        dataRoom.roomStatus = "Available";
+
+                        p = createElement(dataRoom);
+
+                        if (p != nullptr) {
+                            insertLast(LR, p);
+                            insertBST(treeRoom.root, p);
+
+                            cout << "\nRoom berhasil ditambahkan!\n";
+                            cout << "Room ID     : " << p->info.RoomID << endl;
+                            cout << "Room Number : " << p->info.RoomNumber << endl;
+                            cout << "Room Type   : " << p->info.roomType << endl;
+                            cout << "Price       : " << p->info.price << endl;
+                            cout << "Capacity    : " << p->info.capacity << endl;
+                            cout << "Status      : " << p->info.roomStatus << endl;
+                        } else {
+                            cout << "Room gagal ditambahkan!\n";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cariRoomByID(ListRoom LR) {
+    // I.S. : List Room mungkin kosong atau sudah berisi data kamar dan tersedia RoomID yang akan dicari.
+    // F.S. : Data Room ditampilkan jika ditemukan atau pesan tidak ditemukan ditampilkan.
+
+    string roomID;
+    adrRoom p;
+
+    cout << "\n===== CARI ROOM BERDASARKAN ID =====\n";
+    cout << "Masukkan Room ID: ";
+    cin >> roomID;
+
+    searchRoom(LR, roomID, p);
+
+    if (p != nullptr) {
+        cout << "\nData Room Ditemukan\n";
+        cout << "Room ID       : " << p->info.RoomID << endl;
+        cout << "Room Number   : " << p->info.RoomNumber << endl;
+        cout << "Room Type     : " << p->info.roomType << endl;
+        cout << "Price         : " << p->info.price << endl;
+        cout << "Capacity      : " << p->info.capacity << endl;
+        cout << "Room Status   : " << p->info.roomStatus << endl;
+    } else {
+        cout << "Room tidak ditemukan!\n";
+    }
+}
