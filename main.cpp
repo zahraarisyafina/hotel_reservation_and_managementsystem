@@ -16,6 +16,26 @@ int main() {
     createList(LR);
     createBST(treeRoom);
 
+    infotypeGuest G1 = {"G001", "Zahra", "081234567801"};
+    infotypeGuest G2 = {"G002", "Andi", "081234567802"};
+    infotypeGuest G3 = {"G003", "Budi", "081234567803"};
+    infotypeGuest G4 = {"G004", "Citra", "081234567804"};
+    infotypeGuest G5 = {"G005", "Kevin", "081234567805"};
+    infotypeGuest G6 = {"G006", "Nadia", "081234567806"};
+
+    adrGuest P1 = createElement(G1);
+    adrGuest P2 = createElement(G2);
+    adrGuest P3 = createElement(G3);
+    adrGuest P4 = createElement(G4);
+    adrGuest P5 = createElement(G5);
+    adrGuest P6 = createElement(G6);
+
+    insertFirst(LG, P1);
+    insertFirst(LG, P2);
+    insertFirst(LG, P3);
+    insertFirst(LG, P4);
+    insertFirst(LG, P5);
+    insertFirst(LG, P6);
     // Dummy Room
     infotypeRoom R1 = {"R001", "101", "Standard", 300000, 2, "Available"};
     infotypeRoom R2 = {"R002", "102", "Standard", 300000, 2, "Available"};
@@ -24,29 +44,29 @@ int main() {
     infotypeRoom R5 = {"R005", "301", "Suite", 800000, 4, "Available"};
     infotypeRoom R6 = {"R006", "302", "Suite", 800000, 4, "Available"};
 
-    adrRoom P1 = createElement(R1);
-    insertLast(LR, P1);
-    insertBST(treeRoom.root, P1);
+    adrRoom PR1 = createElement(R1);
+    insertLast(LR, PR1);
+    insertBST(treeRoom.root, PR1);
 
-    adrRoom P2 = createElement(R2);
-    insertLast(LR, P2);
-    insertBST(treeRoom.root, P2);
+    adrRoom PR2 = createElement(R2);
+    insertLast(LR, PR2);
+    insertBST(treeRoom.root, PR2);
 
-    adrRoom P3 = createElement(R3);
-    insertLast(LR, P3);
-    insertBST(treeRoom.root, P3);
+    adrRoom PR3 = createElement(R3);
+    insertLast(LR, PR3);
+    insertBST(treeRoom.root, PR3);
 
-    adrRoom P4 = createElement(R4);
-    insertLast(LR, P4);
-    insertBST(treeRoom.root, P4);
+    adrRoom PR4 = createElement(R4);
+    insertLast(LR, PR4);
+    insertBST(treeRoom.root, PR4);
 
-    adrRoom P5 = createElement(R5);
-    insertLast(LR, P5);
-    insertBST(treeRoom.root, P5);
+    adrRoom PR5 = createElement(R5);
+    insertLast(LR, PR5);
+    insertBST(treeRoom.root, PR5);
 
-    adrRoom P6 = createElement(R6);
-    insertLast(LR, P6);
-    insertBST(treeRoom.root, P6);
+    adrRoom PR6 = createElement(R6);
+    insertLast(LR, PR6);
+    insertBST(treeRoom.root, PR6);
 
 
     while (pilihan != 0) {
