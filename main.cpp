@@ -16,84 +16,37 @@ int main() {
     createList(LR);
     createBST(treeRoom);
 
-    // Dummy Room 1
-    infotypeRoom R1;
-    R1.RoomID = "R001";
-    R1.RoomNumber = "101";
-    R1.roomType = "Standard";
-    R1.price = 300000;
-    R1.capacity = 2;
-    R1.roomStatus = "Available";
+    // Dummy Room
+    infotypeRoom R1 = {"R001", "101", "Standard", 300000, 2, "Available"};
+    infotypeRoom R2 = {"R002", "102", "Standard", 300000, 2, "Available"};
+    infotypeRoom R3 = {"R003", "201", "Deluxe", 500000, 2, "Available"};
+    infotypeRoom R4 = {"R004", "202", "Deluxe", 500000, 2, "Available"};
+    infotypeRoom R5 = {"R005", "301", "Suite", 800000, 4, "Available"};
+    infotypeRoom R6 = {"R006", "302", "Suite", 800000, 4, "Available"};
 
     adrRoom P1 = createElement(R1);
     insertLast(LR, P1);
     insertBST(treeRoom.root, P1);
 
-    // Dummy Room 2
-    infotypeRoom R2;
-    R2.RoomID = "R002";
-    R2.RoomNumber = "102";
-    R2.roomType = "Standard";
-    R2.price = 300000;
-    R2.capacity = 2;
-    R2.roomStatus = "Available";
-
     adrRoom P2 = createElement(R2);
     insertLast(LR, P2);
     insertBST(treeRoom.root, P2);
-
-    // Dummy Room 3
-    infotypeRoom R3;
-    R3.RoomID = "R003";
-    R3.RoomNumber = "201";
-    R3.roomType = "Deluxe";
-    R3.price = 500000;
-    R3.capacity = 2;
-    R3.roomStatus = "Available";
 
     adrRoom P3 = createElement(R3);
     insertLast(LR, P3);
     insertBST(treeRoom.root, P3);
 
-    // Dummy Room 4
-    infotypeRoom R4;
-    R4.RoomID = "R004";
-    R4.RoomNumber = "202";
-    R4.roomType = "Deluxe";
-    R4.price = 500000;
-    R4.capacity = 2;
-    R4.roomStatus = "Available";
-
     adrRoom P4 = createElement(R4);
     insertLast(LR, P4);
     insertBST(treeRoom.root, P4);
-
-    // Dummy Room 5
-    infotypeRoom R5;
-    R5.RoomID = "R005";
-    R5.RoomNumber = "301";
-    R5.roomType = "Suite";
-    R5.price = 800000;
-    R5.capacity = 4;
-    R5.roomStatus = "Available";
 
     adrRoom P5 = createElement(R5);
     insertLast(LR, P5);
     insertBST(treeRoom.root, P5);
 
-    // Dummy Room 6
-    infotypeRoom R6;
-    R6.RoomID = "R006";
-    R6.RoomNumber = "302";
-    R6.roomType = "Suite";
-    R6.price = 800000;
-    R6.capacity = 4;
-    R6.roomStatus = "Available";
-
     adrRoom P6 = createElement(R6);
     insertLast(LR, P6);
     insertBST(treeRoom.root, P6);
-
 
 
     while (pilihan != 0) {
