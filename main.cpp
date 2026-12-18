@@ -110,6 +110,9 @@ int main() {
         cout << "10. Cari Guest berdasarkan Nama\n";
         cout << "11. Tampilkan Guest Ascending\n";
         cout << "12. Tampilkan Guest Descending\n";
+        cout << "13. Update Guest\n";
+        cout << "14. Update Room\n";
+        cout << "15. Update Reservation\n";
         cout << "0. Keluar\n";
         cout << endl;
         cout << "Pilihan: ";
@@ -139,6 +142,12 @@ int main() {
             urutGuestAscending(LG);
         } else if (pilihan == 12) {
             urutGuestDescending(LG);
+        } else if (pilihan == 13) {
+            updateGuest(LG);
+        } else if (pilihan == 14) {
+            updateRoom(LR);
+        } else if (pilihan == 15) {
+            updateReservation(LG);
         } else if (pilihan == 0) {
             cout << "Terima kasih telah menggunakan program!\n";
         } else {
