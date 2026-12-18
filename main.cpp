@@ -8,7 +8,7 @@ using namespace std;
 
 int main() {
     ListGuest LG;
-    ListRoom LR;
+    ListRoom LR; 
     BSTRoom treeRoom;
     int pilihan = -1;
 
