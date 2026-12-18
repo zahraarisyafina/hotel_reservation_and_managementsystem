@@ -32,7 +32,7 @@ adrRoom createElement(infotypeRoom x);
 void insertLast(ListRoom &L, adrRoom p);
 void deleteAfter(ListRoom &L, adrRoom prec, adrRoom &p);
 void searchRoom(ListRoom L, string roomID, adrRoom &p);
-void updateRoom(adrRoom p, infotypeRoom x);
+void updateRoom(ListRoom LR);
 void showRoom(ListRoom L);
 void tambahRoom(ListRoom &LR, BSTRoom &treeRoom);
 void cariRoomByID(ListRoom LR);
