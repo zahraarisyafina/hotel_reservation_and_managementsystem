@@ -17,8 +17,8 @@ int main() {
     createBST(treeRoom);
 
     infotypeGuest G1 = {"G001", "Zahra", "081234567801"};
-    infotypeGuest G2 = {"G002", "Andi", "081234567802"};
-    infotypeGuest G3 = {"G003", "Budi", "081234567803"};
+    infotypeGuest G2 = {"G002", "Grasfi", "081234567802"};
+    infotypeGuest G3 = {"G003", "Thania", "081234567803"};
     infotypeGuest G4 = {"G004", "Citra", "081234567804"};
     infotypeGuest G5 = {"G005", "Kevin", "081234567805"};
     infotypeGuest G6 = {"G006", "Nadia", "081234567806"};
