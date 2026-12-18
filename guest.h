@@ -32,12 +32,12 @@ adrGuest createElement(infotypeGuest x);
 void insertFirst(ListGuest &L, adrGuest p);
 void deleteFirst(ListGuest &L, adrGuest &p);
 void searchGuest(ListGuest L, string id, adrGuest &p);
-void updateGuest(adrGuest p, string name, string phone);
+void updateGuest(ListGuest LG);
 void showGuest(ListGuest L);
 void tambahGuest(ListGuest &LG);
 void cariGuestByID(ListGuest LG);
 void cariGuestByName(ListGuest LG);
-void urutGuestAscending(ListGuest LG);
-void urutGuestDescending(ListGuest LG);
+void urutGuestAscending(ListGuest &LG);
+void urutGuestDescending(ListGuest &LG);
 
 #endif // GUEST_H_INCLUDED
