@@ -1,8 +1,9 @@
 #include "reservation.h"
 #include "guest.h"
 #include "room.h"
-
 bool validIDReservation(string id) {
+    /* I.S. : String ID Reservation tersedia.
+       F.S. : Mengembalikan false jika ID kosong atau diawali '-', selain itu mengembalikan true. */
     if (id == "" || id[0] == '-') {
         return false;
     }
@@ -11,56 +12,58 @@ bool validIDReservation(string id) {
 }
 
 bool tahunKabisat(int tahun) {
+    /* I.S. : Nilai tahun tersedia.
+       F.S. : Mengembalikan true jika tahun kabisat, selain itu false. */
     return (tahun % 400 == 0 || (tahun % 4 == 0 && tahun % 100 != 0));
 }
 
 int jumlahHariDalamBulan(int bulan, int tahun) {
+    /* I.S. : Nilai bulan dan tahun tersedia.
+       F.S. : Mengembalikan jumlah hari pada bulan dan tahun tersebut. */
     if (bulan == 2) {
         if (tahunKabisat(tahun)) {
             return 29;
-        }
-        else {
+        } else {
             return 28;
         }
-    }
-    else if (bulan == 4 || bulan == 6 || bulan == 9 || bulan == 11) {
+    } else if (bulan == 4 || bulan == 6 || bulan == 9 || bulan == 11) {
         return 30;
-    }
-    else {
+    } else {
         return 31;
     }
 }
 
-
 bool parsingTanggal(string tanggal, int &hari, int &bulan, int &tahun) {
-    if (tanggal.length() != 10 || tanggal[2] != '/' || tanggal[5] != '/') {
-        return false;
-    }
+    /* I.S. : String tanggal tersedia.
+       F.S. : Mengembalikan true jika format DD/MM/YYYY valid serta mengisi hari, bulan, dan tahun. */
+    bool valid = (tanggal.length() == 10 && tanggal[2] == '/' && tanggal[5] == '/');
+    int i = 0;
 
-    for (int i = 0; i < 10; i++) {
+    while (i < 10 && valid) {
         if (i != 2 && i != 5) {
             if (tanggal[i] < '0' || tanggal[i] > '9') {
-                return false;
+                valid = false;
             }
+        }
+        i++;
+    }
+    if (valid) {
+        hari = (tanggal[0] - '0') * 10 + (tanggal[1] - '0');
+        bulan = (tanggal[3] - '0') * 10 + (tanggal[4] - '0');
+        tahun = (tanggal[6] - '0') * 1000 + (tanggal[7] - '0') * 100 + (tanggal[8] - '0') * 10 + (tanggal[9] - '0');
+        if (tahun < 1 || bulan < 1 || bulan > 12) {
+            valid = false;
+        } else if (hari < 1 || hari > jumlahHariDalamBulan(bulan, tahun)) {
+            valid = false;
         }
     }
 
-    hari = (tanggal[0] - '0') * 10 + (tanggal[1] - '0');
-    bulan = (tanggal[3] - '0') * 10 + (tanggal[4] - '0');
-    tahun = (tanggal[6] - '0') * 1000 + (tanggal[7] - '0') * 100 + (tanggal[8] - '0') * 10 + (tanggal[9] - '0');
-
-    if (tahun < 1 || bulan < 1 || bulan > 12) {
-        return false;
-    }
-
-    if (hari < 1 || hari > jumlahHariDalamBulan(bulan, tahun)) {
-        return false;
-    }
-
-    return true;
+    return valid;
 }
 
 int tanggalKeHari(int hari, int bulan, int tahun) {
+    /* I.S. : Nilai hari, bulan, dan tahun valid tersedia.
+       F.S. : Mengembalikan total konversi tanggal tersebut ke dalam jumlah hari. */
     int totalHari = hari;
 
     for (int i = 1; i < tahun; i++) {
@@ -79,16 +82,16 @@ int tanggalKeHari(int hari, int bulan, int tahun) {
 }
 
 int hitungMalam(string checkIn, string checkOut) {
+    /* I.S. : String tanggal checkIn dan checkOut tersedia.
+       F.S. : Mengembalikan selisih malam jika kedua tanggal valid dan checkOut setelah checkIn, selain itu 0. */
     int hari1, bulan1, tahun1;
     int hari2, bulan2, tahun2;
 
     if (!parsingTanggal(checkIn, hari1, bulan1, tahun1) || !parsingTanggal(checkOut, hari2, bulan2, tahun2)) {
         return 0;
     }
-
     int tanggalMasuk = tanggalKeHari(hari1, bulan1, tahun1);
     int tanggalKeluar = tanggalKeHari(hari2, bulan2, tahun2);
-
     if (tanggalKeluar <= tanggalMasuk) {
         return 0;
     }
@@ -106,7 +109,6 @@ bool reservationIDExists(ListGuest LG, string id) {
 
     while (pGuest != nullptr && !ditemukan) {
         pReservation = pGuest->firstReservation;
-
         while (pReservation != nullptr && !ditemukan) {
             if (pReservation->info.IdReservation == id) {
                 ditemukan = true;
@@ -123,15 +125,14 @@ adrReservation createElement(infotypeReservation x, adrRoom room) {
     /*I.S. : Data Reservation x dan alamat Room tersedia.
       F.S. : Terbentuk elemen Reservation baru jika data valid atau nullptr jika tidak valid.*/
 
-    if (!validIDReservation(x.IdReservation) || x.totalGuest <= 0 || x.totalPrice < 0 || room == nullptr) {
-        return nullptr;
+    adrReservation p = nullptr;
+
+    if (validIDReservation(x.IdReservation) && x.totalGuest > 0 && x.totalPrice >= 0 && room != nullptr) {
+        p = new ElmReservation;
+        p->info = x;
+        p->next = nullptr;
+        p->room = room;
     }
-
-    adrReservation p = new ElmReservation;
-
-    p->info = x;
-    p->next = nullptr;
-    p->room = room;
 
     return p;
 }
@@ -172,6 +173,7 @@ void deleteLast(adrGuest guest, adrReservation &p) {
 void searchReservation(adrGuest guest, string idReservation, adrReservation &p) {
     /* I.S. : Guest dan IdReservation tersedia.
        F.S. : p menunjuk Reservation yang dicari atau nullptr jika tidak ditemukan.*/
+
     p = nullptr;
     if (guest != nullptr) {
         p = guest->firstReservation;
@@ -187,13 +189,11 @@ void updateReservation(ListGuest LG) {
 
     adrGuest pGuest;
     adrReservation pReservation;
-
     string idGuest;
     string idReservation;
     string checkIn;
     string checkOut;
     string status;
-
     int totalGuest;
     int malam;
 
@@ -282,9 +282,7 @@ void showReservation(adrGuest guest) {
                 } else {
                     cout << "Room               : Tidak terhubung" << endl;
                 }
-
                 cout << "-----------------------------------" << endl;
-
                 p = p->next;
             }
         }
@@ -307,7 +305,9 @@ void deleteReservation(adrGuest guest, string idReservation) {
             p = p->next;
         }
         if (p != nullptr) {
-            if (prec == nullptr) {
+            if (p->next == nullptr) {
+                deleteLast(guest, p);
+            } else if (prec == nullptr) {
                 guest->firstReservation = p->next;
             } else {
                 prec->next = p->next;
@@ -412,6 +412,25 @@ void tampilReservationByGuest(ListGuest LG) {
     if (pGuest != nullptr) {
         cout << "\nNama Guest: " << pGuest->info.name << endl;
         showReservation(pGuest);
+    } else {
+        cout << "Guest tidak ditemukan!\n";
+    }
+}
+
+void hapusReservation(ListGuest &LG) {
+    /* I.S. : List Guest mungkin kosong atau sudah berisi data.
+       F.S. : Data Reservation dihapus dari Guest jika ID Guest dan ID Reservation ditemukan. */
+
+    string idGuest, idReservation;
+    adrGuest pGuest;
+
+    cout << "Masukkan ID Guest: ";
+    cin >> idGuest;
+    searchGuest(LG, idGuest, pGuest);
+    if (pGuest != nullptr) {
+        cout << "Masukkan ID Reservation: ";
+        cin >> idReservation;
+        deleteReservation(pGuest, idReservation);
     } else {
         cout << "Guest tidak ditemukan!\n";
     }
