@@ -1,6 +1,7 @@
 #include "guest.h"
-
 bool validIDGuest(string id) {
+    /* I.S. : String ID Guest tersedia.
+       F.S. : Mengembalikan false jika ID kosong atau diawali '-', selain itu mengembalikan true. */
     if (id == "" || id[0] == '-') {
         return false;
     }
@@ -22,9 +23,7 @@ adrGuest createElement(infotypeGuest x) {
     if (!validIDGuest(x.idGuest)) {
         return nullptr;
     }
-
     adrGuest p = new ElmGuest;
-
     p->info = x;
     p->next = nullptr;
     p->firstReservation = nullptr;
@@ -47,7 +46,6 @@ void deleteFirst(ListGuest &L, adrGuest &p) {
       F.S. : Elemen pertama terhapus dan alamatnya disimpan di p atau nullptr jika list kosong.*/
 
     p = nullptr;
-
     if (L.first != nullptr) {
         p = L.first;
         L.first = L.first->next;
@@ -60,7 +58,6 @@ void searchGuest(ListGuest L, string id, adrGuest &p) {
       F.S. : p menunjuk elemen Guest yang dicari atau nullptr jika tidak ditemukan.*/
 
     p = L.first;
-
     while (p != nullptr && p->info.idGuest != id) {
         p = p->next;
     }
@@ -74,34 +71,28 @@ void updateGuest(ListGuest LG) {
     string id, name, phone;
 
     cout << "\n===== UPDATE GUEST =====\n";
-
     if (LG.first == nullptr) {
         cout << "List Guest kosong!\n";
     } else {
         cout << "Masukkan ID Guest yang ingin diubah: ";
         cin >> id;
-
         if (!validIDGuest(id)) {
             cout << "ID Guest tidak valid!\n";
         } else {
             searchGuest(LG, id, p);
-
             if (p == nullptr) {
                 cout << "Guest tidak ditemukan!\n";
             } else {
                 cout << "\nData Guest Saat Ini\n";
                 cout << "Nama Guest    : " << p->info.name << endl;
                 cout << "Nomor Telepon : " << p->info.phoneNumber << endl;
-
                 cout << "\nMasukkan Nama Baru    : ";
                 cin >> name;
-
                 cout << "Masukkan Nomor Telepon Baru: ";
                 cin >> phone;
 
                 p->info.name = name;
                 p->info.phoneNumber = phone;
-
                 cout << "\nData Guest berhasil diperbarui!\n";
             }
         }
@@ -116,14 +107,12 @@ void showGuest(ListGuest L) {
 
     if (p == nullptr) {
         cout << "List Guest kosong." << endl;
-    }
-    else {
+    } else {
         while (p != nullptr) {
             cout << "ID Guest       : " << p->info.idGuest << endl;
             cout << "Nama Guest     : " << p->info.name << endl;
             cout << "Nomor Telepon  : " << p->info.phoneNumber << endl;
             cout << "-----------------------------" << endl;
-
             p = p->next;
         }
     }
@@ -137,26 +126,20 @@ void tambahGuest(ListGuest &LG) {
     adrGuest p;
 
     cout << "\n===== TAMBAH GUEST =====\n";
-
     cout << "ID Guest      : ";
     cin >> dataGuest.idGuest;
-
     if (!validIDGuest(dataGuest.idGuest)) {
         cout << "ID Guest tidak valid!\n";
     } else {
         searchGuest(LG, dataGuest.idGuest, p);
-
         if (p != nullptr) {
             cout << "ID Guest sudah digunakan!\n";
         } else {
             cout << "Nama Guest    : ";
             cin >> dataGuest.name;
-
             cout << "Nomor Telepon : ";
             cin >> dataGuest.phoneNumber;
-
             p = createElement(dataGuest);
-
             if (p != nullptr) {
                 insertFirst(LG, p);
                 cout << "Guest berhasil ditambahkan!\n";
@@ -177,9 +160,7 @@ void cariGuestByID(ListGuest LG) {
     cout << "\n===== CARI GUEST BERDASARKAN ID =====\n";
     cout << "Masukkan ID Guest: ";
     cin >> id;
-
     searchGuest(LG, id, p);
-
     if (p != nullptr) {
         cout << "\nData Guest Ditemukan\n";
         cout << "ID Guest      : " << p->info.idGuest << endl;
@@ -211,13 +192,10 @@ void cariGuestByName(ListGuest LG) {
             cout << "Nama Guest    : " << p->info.name << endl;
             cout << "Nomor Telepon : " << p->info.phoneNumber << endl;
             cout << "-----------------------------" << endl;
-
             ditemukan = true;
         }
-
         p = p->next;
     }
-
     if (!ditemukan) {
         cout << "Guest tidak ditemukan!\n";
     }
@@ -234,31 +212,25 @@ void urutGuestAscending(ListGuest &LG) {
         cout << "List Guest kosong.\n";
     } else {
         p = LG.first;
-
         while (p != nullptr) {
             minNode = p;
             q = p->next;
-
             while (q != nullptr) {
                 if (q->info.name < minNode->info.name) {
                     minNode = q;
                 }
                 q = q->next;
             }
-
             if (minNode != p) {
                 tempInfo = p->info;
                 p->info = minNode->info;
                 minNode->info = tempInfo;
-
                 tempReservation = p->firstReservation;
                 p->firstReservation = minNode->firstReservation;
                 minNode->firstReservation = tempReservation;
             }
-
             p = p->next;
         }
-
         cout << "\n===== GUEST ASCENDING =====\n";
         showGuest(LG);
     }
@@ -275,31 +247,25 @@ void urutGuestDescending(ListGuest &LG) {
         cout << "List Guest kosong.\n";
     } else {
         p = LG.first;
-
         while (p != nullptr) {
             maxNode = p;
             q = p->next;
-
             while (q != nullptr) {
                 if (q->info.name > maxNode->info.name) {
                     maxNode = q;
                 }
                 q = q->next;
             }
-
             if (maxNode != p) {
                 tempInfo = p->info;
                 p->info = maxNode->info;
                 maxNode->info = tempInfo;
-
                 tempReservation = p->firstReservation;
                 p->firstReservation = maxNode->firstReservation;
                 maxNode->firstReservation = tempReservation;
             }
-
             p = p->next;
         }
-
         cout << "\n===== GUEST DESCENDING =====\n";
         showGuest(LG);
     }
