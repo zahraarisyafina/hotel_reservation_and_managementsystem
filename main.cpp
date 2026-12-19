@@ -1,21 +1,23 @@
 #include <iostream>
 #include "guest.h"
-#include "room.h"
+#include "room .h"
 #include "reservation.h"
-#include "BSTRoomNumber.h"
+#include "bst.h"
 
 using namespace std;
 
 int main() {
     ListGuest LG;
-    ListRoom LR; 
+    ListRoom LR;
     BSTRoom treeRoom;
     int pilihan = -1;
+    int subPilihan = -1;
 
     createList(LG);
     createList(LR);
     createBST(treeRoom);
 
+    // Dummy Guest
     infotypeGuest G1 = {"G001", "Zahra", "081234567801"};
     infotypeGuest G2 = {"G002", "Grasfi", "081234567802"};
     infotypeGuest G3 = {"G003", "Thania", "081234567803"};
@@ -36,6 +38,7 @@ int main() {
     insertFirst(LG, P4);
     insertFirst(LG, P5);
     insertFirst(LG, P6);
+
     // Dummy Room
     infotypeRoom R1 = {"R001", "101", "Standard", 300000, 2, "Available"};
     infotypeRoom R2 = {"R002", "102", "Standard", 300000, 2, "Available"};
@@ -68,64 +71,156 @@ int main() {
     insertLast(LR, PR6);
     insertBST(treeRoom.root, PR6);
 
+    // Dummy Reservation
+    infotypeReservation RS1 = {"RSV01", "20/12/2026", "22/12/2026", 2, 600000, "Confirmed"};
+    infotypeReservation RS2 = {"RSV02", "21/12/2026", "24/12/2026", 2, 1500000, "Confirmed"};
+    infotypeReservation RS3 = {"RSV03", "25/12/2026", "27/12/2026", 3, 1600000, "Confirmed"};
+
+    adrReservation PRS1 = createElement(RS1, PR1);
+    adrReservation PRS2 = createElement(RS2, PR3);
+    adrReservation PRS3 = createElement(RS3, PR5);
+
+    insertFirst(P1, PRS1); // ID G001 Zahra
+    insertFirst(P2, PRS2); // ID G002 Grasfi
+    insertFirst(P1, PRS3); // ID G001 Zahra
+
+    PR1->info.roomStatus = "Reserved";
+    PR3->info.roomStatus = "Reserved";
+    PR5->info.roomStatus = "Reserved";
 
     while (pilihan != 0) {
         cout << "\n===== HOTEL RESERVATION SYSTEM =====\n";
-        cout << "1. Tambah Guest\n";
-        cout << "2. Tambah Room\n";
-        cout << "3. Tambah Reservation\n";
-        cout << "4. Tampilkan Semua Guest\n";
-        cout << "5. Tampilkan Semua Room\n";
-        cout << "6. Tampilkan Reservation Guest\n";
-        cout << "7. Cari Guest berdasarkan ID\n";
-        cout << "8. Cari Room berdasarkan ID\n";
-        cout << "9. Cari Room berdasarkan Nomor\n";
-        cout << "10. Cari Guest berdasarkan Nama\n";
-        cout << "11. Tampilkan Guest Ascending\n";
-        cout << "12. Tampilkan Guest Descending\n";
-        cout << "13. Update Guest\n";
-        cout << "14. Update Room\n";
-        cout << "15. Update Reservation\n";
+        cout << "1. Menu Guest\n";
+        cout << "2. Menu Room & BST\n";
+        cout << "3. Menu Reservation\n";
         cout << "0. Keluar\n";
-        cout << endl;
         cout << "Pilihan: ";
         cin >> pilihan;
 
         if (pilihan == 1) {
-            tambahGuest(LG);
+            subPilihan = -1;
+            while (subPilihan != 0) {
+                cout << "\n--- MENU GUEST ---\n";
+                cout << "1. Tambah Guest\n";
+                cout << "2. Tampilkan Semua Guest\n";
+                cout << "3. Cari Guest berdasarkan ID\n";
+                cout << "4. Cari Guest berdasarkan Nama\n";
+                cout << "5. Tampilkan Guest Ascending\n";
+                cout << "6. Tampilkan Guest Descending\n";
+                cout << "7. Update Guest\n";
+                cout << "8. Delete Guest Pertama\n";
+                cout << "0. Kembali\n";
+                cout << "Pilihan: ";
+                cin >> subPilihan;
+
+                if (subPilihan == 1) {
+                    tambahGuest(LG);
+                } else if (subPilihan == 2) {
+                    showGuest(LG);
+                } else if (subPilihan == 3) {
+                    cariGuestByID(LG);
+                } else if (subPilihan == 4) {
+                    cariGuestByName(LG);
+                } else if (subPilihan == 5) {
+                    urutGuestAscending(LG);
+                } else if (subPilihan == 6) {
+                    urutGuestDescending(LG);
+                } else if (subPilihan == 7) {
+                    updateGuest(LG);
+                } else if (subPilihan == 8) {
+                    adrGuest pHapus;
+                    deleteFirst(LG, pHapus);
+                    if (pHapus != nullptr) {
+                        cout << "Guest " << pHapus->info.idGuest << " berhasil dihapus!\n";
+                    } else {
+                        cout << "List Guest kosong!\n";
+                    }
+                } else if (subPilihan != 0) {
+                    cout << "Pilihan tidak valid!\n";
+                }
+            }
         } else if (pilihan == 2) {
-            tambahRoom(LR, treeRoom);
+            subPilihan = -1;
+            while (subPilihan != 0) {
+                cout << "\n--- MENU ROOM & BST ---\n";
+                cout << "1. Tambah Room\n";
+                cout << "2. Tampilkan Semua Room (List)\n";
+                cout << "3. Tampilkan Room Terurut (Inorder BST)\n";
+                cout << "4. Cari Room berdasarkan ID\n";
+                cout << "5. Cari Room berdasarkan Nomor (BST)\n";
+                cout << "6. Update Room\n";
+                cout << "7. Delete Room\n";
+                cout << "8. Tampilkan Room Termurah dan Termahal\n";
+                cout << "0. Kembali\n";
+                cout << "Pilihan: ";
+                cin >> subPilihan;
+
+                if (subPilihan == 1) {
+                    tambahRoom(LR, treeRoom);
+                } else if (subPilihan == 2) {
+                    showRoom(LR);
+                } else if (subPilihan == 3) {
+                    cout << "\n===== ROOM TERURUT (INORDER BST) =====\n";
+                    if (treeRoom.root == nullptr) {
+                        cout << "BST Room kosong!\n";
+                    } else {
+                        inorder(treeRoom.root);
+                    }
+                } else if (subPilihan == 4) {
+                    cariRoomByID(LR);
+                } else if (subPilihan == 5) {
+                    cariRoomByNumber(treeRoom);
+                } else if (subPilihan == 6) {
+                    updateRoom(LR);
+                } else if (subPilihan == 7) {
+                    deleteRoom(LR, treeRoom, LG);
+                } else if (subPilihan == 8) {
+                    showRoomTermurahTermahal(LR);
+                } else if (subPilihan != 0) {
+                    cout << "Pilihan tidak valid!\n";
+                }
+            }
         } else if (pilihan == 3) {
-            tambahReservation(LG, LR);
-        } else if (pilihan == 4) {
-            showGuest(LG);
-        } else if (pilihan == 5) {
-            showRoom(LR);
-        } else if (pilihan == 6) {
-            tampilReservationByGuest(LG);
-        } else if (pilihan == 7) {
-            cariGuestByID(LG);
-        } else if (pilihan == 8) {
-            cariRoomByID(LR);
-        } else if (pilihan == 9) {
-            cariRoomByNumber(treeRoom);
-        } else if (pilihan == 10) {
-            cariGuestByName(LG);
-        } else if (pilihan == 11) {
-            urutGuestAscending(LG);
-        } else if (pilihan == 12) {
-            urutGuestDescending(LG);
-        } else if (pilihan == 13) {
-            updateGuest(LG);
-        } else if (pilihan == 14) {
-            updateRoom(LR);
-        } else if (pilihan == 15) {
-            updateReservation(LG);
+            subPilihan = -1;
+            while (subPilihan != 0) {
+                cout << "\n--- MENU RESERVATION ---\n";
+                cout << "1. Tambah Reservation\n";
+                cout << "2. Tampilkan Reservation Guest\n";
+                cout << "3. Update Reservation\n";
+                cout << "4. Delete Reservation\n";
+                cout << "0. Kembali\n";
+                cout << "Pilihan: ";
+                cin >> subPilihan;
+
+                if (subPilihan == 1) {
+                    tambahReservation(LG, LR);
+                } else if (subPilihan == 2) {
+                    tampilReservationByGuest(LG);
+                } else if (subPilihan == 3) {
+                    updateReservation(LG);
+                } else if (subPilihan == 4) {
+                    string idGuest, idReservation;
+                    adrGuest pGuest;
+                    cout << "Masukkan ID Guest: ";
+                    cin >> idGuest;
+                    searchGuest(LG, idGuest, pGuest);
+                    if (pGuest != nullptr) {
+                        cout << "Masukkan ID Reservation: ";
+                        cin >> idReservation;
+                        deleteReservation(pGuest, idReservation);
+                    } else {
+                        cout << "Guest tidak ditemukan!\n";
+                    }
+                } else if (subPilihan != 0) {
+                    cout << "Pilihan tidak valid!\n";
+                }
+            }
         } else if (pilihan == 0) {
             cout << "Terima kasih telah menggunakan program!\n";
         } else {
             cout << "Pilihan tidak valid!\n";
         }
     }
+
     return 0;
 }
