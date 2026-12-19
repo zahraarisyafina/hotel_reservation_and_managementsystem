@@ -1,10 +1,12 @@
 #ifndef ROOM_H_INCLUDED
 #define ROOM_H_INCLUDED
+
 #include <iostream>
 
 using namespace std;
 
 struct BSTRoom;
+struct ListGuest;
 
 struct Room {
     string RoomID;
@@ -36,5 +38,7 @@ void updateRoom(ListRoom LR);
 void showRoom(ListRoom L);
 void tambahRoom(ListRoom &LR, BSTRoom &treeRoom);
 void cariRoomByID(ListRoom LR);
+void deleteRoom(ListRoom &LR, BSTRoom &treeRoom, ListGuest &LG);
+void showRoomTermurahTermahal(ListRoom L);
 
 #endif // ROOM_H_INCLUDED
