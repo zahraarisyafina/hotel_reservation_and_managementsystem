@@ -18,11 +18,12 @@ struct BSTRoom {
     adrNodeBST root;
 };
 
-void createBST(BSTRoom &treeRoom); // Membuat BST kosong
-adrNodeBST allocateBST(adrRoom pRoom); // Membuat node BST
-void insertBST(adrNodeBST &root, adrRoom pRoom); // Menambahkan data room ke BST
-adrRoom searchBST(adrNodeBST root, string roomNumber); // Mencari room berdasarkan room number
-void inorder(adrNodeBST root); // Menampilkan data room secara inorder
-void cariRoomByNumber(BSTRoom treeRoom); // Procedure tambahan
+void createBST(BSTRoom &treeRoom);
+adrNodeBST allocateBST(adrRoom pRoom);
+void insertBST(adrNodeBST &root, adrRoom pRoom);
+adrRoom searchBST(adrNodeBST root, string roomNumber);
+void inorder(adrNodeBST root);
+void cariRoomByNumber(BSTRoom treeRoom);
+void deleteBST(adrNodeBST &root, string roomNumber);
 
-#endif //BSTROOMNUMBER_H_INCLUDED
+#endif // BSTROOMNUMBER_H_INCLUDED
