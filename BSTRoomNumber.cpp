@@ -1,14 +1,14 @@
 #include "BSTRoomNumber.h"
 
 void createBST(BSTRoom &treeRoom) {
-    // I.S. : BSTRoom sudah dideklarasikan.
-    // F.S. : BST terbentuk dalam keadaan kosong dengan root bernilai nullptr.
+    /* I.S. : BSTRoom sudah dideklarasikan.
+       F.S. : BST terbentuk dalam keadaan kosong dengan root bernilai nullptr.*/
     treeRoom.root = nullptr;
 }
 
 adrNodeBST allocateBST(adrRoom pRoom) {
-    // I.S. : Tersedia pointer adrRoom yang menunjuk ke data kamar.
-    // F.S. : Terbentuk node BST baru yang menyimpan pointer adrRoom dengan left dan right bernilai nullptr.
+    /*I.S. : Tersedia pointer adrRoom yang menunjuk ke data kamar.
+      F.S. : Terbentuk node BST baru yang menyimpan pointer adrRoom dengan left dan right bernilai nullptr.*/
     adrNodeBST p = new NodeBST;
 
     p->info = pRoom;
@@ -19,22 +19,20 @@ adrNodeBST allocateBST(adrRoom pRoom) {
 }
 
 void insertBST(adrNodeBST &root, adrRoom pRoom) {
-    // I.S. : BST mungkin kosong atau sudah berisi data kamar dan tersedia pointer adrRoom yang akan dimasukkan.
-    // F.S. : Node kamar berhasil dimasukkan ke BST berdasarkan RoomNumber secara ascending dan nomor kamar duplikat tidak ditambahkan.
+    /*I.S. : BST mungkin kosong atau sudah berisi data kamar dan tersedia pointer adrRoom yang akan dimasukkan.
+      F.S. : Node kamar berhasil dimasukkan ke BST berdasarkan RoomNumber secara ascending dan nomor kamar duplikat tidak ditambahkan.*/
     if (root == nullptr) {
         root = allocateBST(pRoom);
-    }
-    else if (pRoom->info.RoomNumber < root->info->info.RoomNumber) {
+    } else if (pRoom->info.RoomNumber < root->info->info.RoomNumber) {
         insertBST(root->left, pRoom);
-    }
-    else if (pRoom->info.RoomNumber > root->info->info.RoomNumber) {
+    } else if (pRoom->info.RoomNumber > root->info->info.RoomNumber) {
         insertBST(root->right, pRoom);
     }
 }
 
 adrRoom searchBST(adrNodeBST root, string roomNumber) {
-    // I.S. : BST mungkin kosong atau sudah berisi data kamar dan tersedia RoomNumber yang akan dicari.
-    // F.S. : Mengembalikan pointer adrRoom jika kamar ditemukan atau nullptr jika kamar tidak ditemukan.
+    /*I.S. : BST mungkin kosong atau sudah berisi data kamar dan tersedia RoomNumber yang akan dicari.
+      F.S. : Mengembalikan pointer adrRoom jika kamar ditemukan atau nullptr jika kamar tidak ditemukan.*/
     if (root == nullptr) {
         return nullptr;
     } else if (root->info->info.RoomNumber == roomNumber) {
@@ -47,8 +45,8 @@ adrRoom searchBST(adrNodeBST root, string roomNumber) {
 }
 
 void inorder(adrNodeBST root) {
-    // I.S. : BST mungkin kosong atau sudah berisi data kamar.
-    // F.S. : Seluruh data kamar ditampilkan secara inorder berdasarkan RoomNumber secara ascending.
+    /*I.S. : BST mungkin kosong atau sudah berisi data kamar.
+      F.S. : Seluruh data kamar ditampilkan secara inorder berdasarkan RoomNumber secara ascending.*/
     if (root != nullptr) {
         inorder(root->left);
 
@@ -65,8 +63,8 @@ void inorder(adrNodeBST root) {
 }
 
 void cariRoomByNumber(BSTRoom treeRoom) {
-    // I.S. : BST mungkin kosong atau sudah berisi data kamar dan tersedia RoomNumber yang akan dicari.
-    // F.S. : Data kamar ditampilkan jika ditemukan atau pesan bahwa kamar tidak ditemukan ditampilkan.
+    /*I.S. : BST mungkin kosong atau sudah berisi data kamar dan tersedia RoomNumber yang akan dicari.
+      F.S. : Data kamar ditampilkan jika ditemukan atau pesan bahwa kamar tidak ditemukan ditampilkan.*/
     string roomNumber;
 
     cout << "Masukkan Room Number: ";
@@ -82,8 +80,41 @@ void cariRoomByNumber(BSTRoom treeRoom) {
         cout << "Price       : " << p->info.price << endl;
         cout << "Capacity    : " << p->info.capacity << endl;
         cout << "Status      : " << p->info.roomStatus << endl;
-    }
-    else {
+    } else {
         cout << "Room tidak ditemukan!\n";
+    }
+}
+
+
+void deleteBST(adrNodeBST &root, string roomNumber) {
+    /* I.S. : BST mungkin kosong atau sudah berisi data kamar dan tersedia RoomNumber yang akan dihapus.
+       F.S. : Node dengan RoomNumber yang sesuai dihapus dari BST jika ditemukan. */
+    adrNodeBST p, q;
+
+    if (root != nullptr) {
+        if (roomNumber < root->info->info.RoomNumber) {
+            deleteBST(root->left, roomNumber);
+        } else if (roomNumber > root->info->info.RoomNumber) {
+            deleteBST(root->right, roomNumber);
+        } else {
+            p = root;
+            if (root->left == nullptr && root->right == nullptr) {
+                root = nullptr;
+            }
+            else if (root->left == nullptr) {
+                root = root->right;
+            }
+            else if (root->right == nullptr) {
+                root = root->left;
+            }
+            else {
+                q = root->left;
+                while (q->right != nullptr) {
+                    q = q->right;
+                }
+                root->info = q->info;
+                deleteBST(root->left, q->info->info.RoomNumber);
+            }
+        }
     }
 }
