@@ -1,8 +1,8 @@
 #include <iostream>
 #include "guest.h"
-#include "room .h"
+#include "room.h"
 #include "reservation.h"
-#include "bst.h"
+#include "BSTRoomNumber.h"
 
 using namespace std;
 
@@ -199,18 +199,7 @@ int main() {
                 } else if (subPilihan == 3) {
                     updateReservation(LG);
                 } else if (subPilihan == 4) {
-                    string idGuest, idReservation;
-                    adrGuest pGuest;
-                    cout << "Masukkan ID Guest: ";
-                    cin >> idGuest;
-                    searchGuest(LG, idGuest, pGuest);
-                    if (pGuest != nullptr) {
-                        cout << "Masukkan ID Reservation: ";
-                        cin >> idReservation;
-                        deleteReservation(pGuest, idReservation);
-                    } else {
-                        cout << "Guest tidak ditemukan!\n";
-                    }
+                    hapusReservation(LG);
                 } else if (subPilihan != 0) {
                     cout << "Pilihan tidak valid!\n";
                 }
