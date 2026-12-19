@@ -1,7 +1,10 @@
 #include "room.h"
 #include "BSTRoomNumber.h"
+#include "guest.h"
 
 bool validIDRoom(string id) {
+    /* I.S. : String ID atau nomor Room tersedia.
+       F.S. : Mengembalikan false jika kosong atau diawali '-', selain itu mengembalikan true. */
     if (id == "" || id[0] == '-') {
         return false;
     }
@@ -16,9 +19,7 @@ adrRoom createElement(infotypeRoom x) {
     if (!validIDRoom(x.RoomID) || !validIDRoom(x.RoomNumber) || x.price < 0 || x.capacity <= 0) {
         return nullptr;
     }
-
     adrRoom p = new ElmRoom;
-
     p->info = x;
     p->next = nullptr;
 
@@ -40,7 +41,6 @@ void insertLast(ListRoom &L, adrRoom p) {
 
     if (p != nullptr) {
         p->next = nullptr;
-
         if (L.first == nullptr) {
             L.first = p;
         } else {
@@ -71,7 +71,6 @@ void searchRoom(ListRoom L, string roomID, adrRoom &p) {
        F.S. : p menunjuk Room yang dicari atau nullptr jika tidak ditemukan. */
 
     p = L.first;
-
     while (p != nullptr && p->info.RoomID != roomID) {
         p = p->next;
     }
@@ -89,7 +88,6 @@ void updateRoom(ListRoom LR) {
     int capacity;
 
     cout << "\n===== UPDATE ROOM =====\n";
-
     if (LR.first == nullptr) {
         cout << "List Room kosong!\n";
     } else {
@@ -123,7 +121,6 @@ void updateRoom(ListRoom LR) {
                     price = -1;
                     capacity = 0;
                 }
-
                 if (price < 0) {
                     cout << "Room Type tidak valid!\n";
                 } else {
@@ -253,9 +250,7 @@ void cariRoomByID(ListRoom LR) {
     cout << "\n===== CARI ROOM BERDASARKAN ID =====\n";
     cout << "Masukkan Room ID: ";
     cin >> roomID;
-
     searchRoom(LR, roomID, p);
-
     if (p != nullptr) {
         cout << "\nData Room Ditemukan\n";
         cout << "Room ID       : " << p->info.RoomID << endl;
@@ -266,5 +261,124 @@ void cariRoomByID(ListRoom LR) {
         cout << "Room Status   : " << p->info.roomStatus << endl;
     } else {
         cout << "Room tidak ditemukan!\n";
+    }
+}
+
+
+bool roomDipakaiReservation(ListGuest LG, adrRoom room) {
+    /* I.S. : List Guest dan pointer Room tersedia.
+       F.S. : Mengembalikan true jika Room sedang dipakai pada reservasi tamu, selain itu false. */
+    adrGuest g = LG.first;
+    adrReservation r;
+    bool dipakai = false;
+
+    while (g != nullptr && !dipakai) {
+        r = g->firstReservation;
+        while (r != nullptr && !dipakai) {
+            if (r->room == room) {
+                dipakai = true;
+            } else {
+                r = r->next;
+            }
+        }
+
+        g = g->next;
+    }
+    return dipakai;
+}
+
+
+void deleteRoom(ListRoom &LR, BSTRoom &treeRoom, ListGuest &LG) {
+    /* I.S. : List Room, BST, dan List Guest mungkin kosong atau sudah berisi data.
+       F.S. : Data Room dihapus dari List Room dan BST jika ditemukan dan tidak sedang dipesan. */
+    string roomNumber;
+    adrRoom p, prec, q;
+
+    cout << "\n===== DELETE ROOM =====" << endl;
+
+    if (LR.first == nullptr) {
+        cout << "List Room kosong!" << endl;
+    } else {
+        cout << "Masukkan Room Number yang ingin dihapus: ";
+        cin >> roomNumber;
+        p = nullptr;
+        q = LR.first;
+        while (q != nullptr && q->info.RoomNumber != roomNumber) {
+            q = q->next;
+        }
+        p = q;
+        if (p == nullptr) {
+            cout << "Room Number tidak ditemukan!" << endl;
+        } else if (roomDipakaiReservation(LG, p)) {
+            cout << "Room sedang dipesan dan tidak dapat dihapus!" << endl;
+        } else {
+            prec = nullptr;
+            q = LR.first;
+
+            while (q != nullptr && q != p) {
+                prec = q;
+                q = q->next;
+            }
+            deleteBST(treeRoom.root, roomNumber);
+            if (prec == nullptr) {
+                LR.first = p->next;
+            } else {
+                deleteAfter(LR, prec, p);
+            }
+            cout << "Room berhasil dihapus!" << endl;
+        }
+    }
+}
+
+
+void showRoomTermurahTermahal(ListRoom L) {
+    /* I.S. : List Room mungkin kosong atau sudah berisi data Room.
+       F.S. : Menampilkan seluruh Room dengan harga termurah dan termahal atau pesan list kosong. */
+    adrRoom p;
+    float hargaTermurah, hargaTermahal;
+
+    cout << "\n===== ROOM TERMURAH DAN TERMAHAL =====" << endl;
+
+    if (L.first == nullptr) {
+        cout << "List Room kosong!" << endl;
+    } else {
+
+        p = L.first;
+        hargaTermurah = p->info.price;
+        hargaTermahal = p->info.price;
+
+        while (p != nullptr) {
+            if (p->info.price < hargaTermurah) {
+                hargaTermurah = p->info.price;
+            }
+            if (p->info.price > hargaTermahal) {
+                hargaTermahal = p->info.price;
+            }
+            p = p->next;
+        }
+        cout << "\n--- KAMAR TERMURAH ---" << endl;
+        p = L.first;
+        while (p != nullptr) {
+            if (p->info.price == hargaTermurah) {
+                cout << "Room ID     : " << p->info.RoomID << endl;
+                cout << "Room Number : " << p->info.RoomNumber << endl;
+                cout << "Room Type   : " << p->info.roomType << endl;
+                cout << "Price       : Rp" << p->info.price << endl;
+                cout << "------------------------" << endl;
+            }
+            p = p->next;
+        }
+        cout << "\n--- KAMAR TERMAHAL ---" << endl;
+        p = L.first;
+        while (p != nullptr) {
+            if (p->info.price == hargaTermahal) {
+                cout << "Room ID     : " << p->info.RoomID << endl;
+                cout << "Room Number : " << p->info.RoomNumber << endl;
+                cout << "Room Type   : " << p->info.roomType << endl;
+                cout << "Price       : Rp" << p->info.price << endl;
+                cout << "------------------------" << endl;
+            }
+            p = p->next;
+        }
     }
 }
