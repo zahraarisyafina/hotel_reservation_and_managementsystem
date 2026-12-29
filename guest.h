@@ -2,7 +2,7 @@
 #define GUEST_H_INCLUDED
 
 #include <iostream>
-#include "room .h"
+#include "room.h"
 #include "reservation.h"
 
 using namespace std;
@@ -39,6 +39,5 @@ void cariGuestByID(ListGuest LG);
 void cariGuestByName(ListGuest LG);
 void urutGuestAscending(ListGuest &LG);
 void urutGuestDescending(ListGuest &LG);
-
 
 #endif // GUEST_H_INCLUDED
